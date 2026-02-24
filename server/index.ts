@@ -4,14 +4,19 @@ import dotenv from "dotenv";
 import OpenAI from "openai";
 
 dotenv.config();
-console.log("API KEY LOADED:", !!process.env.OPENAI_API_KEY);
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+const apiKey = process.env.OPENAI_API_KEY;
+
+if (!apiKey) {
+  throw new Error("Missing OPENAI_API_KEY in environment variables.");
+}
+
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: apiKey,
 });
 
 app.post("/stream", async (req, res) => {

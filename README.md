@@ -1,73 +1,176 @@
-# React + TypeScript + Vite
+🚀 AI Task Copilot
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight autonomous AI task execution interface built with React + TypeScript and a streaming Node backend.
 
-Currently, two official plugins are available:
+This project demonstrates structured agent execution modeling, real-time streaming, cancellation handling, and a clean state-machine driven frontend architecture.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-## React Compiler
+✨ Features
+🔄 Real-time streaming responses
+🛑 True cancellation using AbortController
+🧠 Structured agent execution timeline (phases + events)
+🧵 Typed reducer-based state machine
+📝 Markdown rendering with syntax highlighting
+📋 Copy-to-clipboard for code blocks and full responses
+⌨️ Keyboard shortcuts:
+Cmd/Ctrl + Enter → Run
+Esc → Cancel
+Cmd/Ctrl + K → Focus input
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+📦 Clean separation between:
+User-visible result
+Agent execution events
+Lifecycle state
 
-## Expanding the ESLint configuration
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+🏗 Architecture Overview
+State Management
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The app uses a reducer-based state machine:
+type TaskStatus =
+| "idle"
+| "planning"
+| "executing"
+| "complete"
+| "cancelled"
+| "error";
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Each task maintains:
+result → Markdown output for display
+events → Structured execution timeline
+status → Current lifecycle phase
+This separation allows clean evolution toward more advanced agent behaviors.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Structured Agent Event Model
+Instead of raw logs, the app emits typed events:
+Phase transitions (planning, executing, etc.)
+System / network / agent messages
+This powers the Agent Timeline panel and keeps UI separate from execution logic.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Streaming Implementation
+Uses Fetch + ReadableStream
+Incremental decoding with TextDecoder
+Buffered UI updates using requestAnimationFrame
+Graceful cancellation using AbortController
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+This ensures:
+Smooth rendering
+No UI flicker
+Immediate interruption when cancelled
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Markdown Rendering
+react-markdown
+remark-gfm
+rehype-highlight
+Custom formatting normalization
+Inline vs block code differentiation
+Code block copy support
+Long lines wrap cleanly without layout breaking.
+
+📂 Project Structure
+ai-task-copilot/
+│
+│── src/ # React + TypeScript frontend
+│── package.json
+│
+├── server/ # Node + OpenAI streaming backend
+│ ├── index.ts
+│ ├── .env.example
+│
+├── README.md
+├── .gitignore
+
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
+
+🛠 Tech Stack
+Frontend
+React
+TypeScript
+React Markdown
+Highlight.js
+
+Backend
+Node.js
+Express
+OpenAI SDK
+Streaming via Fetch API
+
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
+
+⚙️ Setup Instructions
+
+1️⃣ Clone the repository
+git clone https://github.com/your-username/ai-task-copilot.git
+cd ai-task-copilot
+2️⃣ Install dependencies
+
+npm install
+
+npm install
+3️⃣ Configure environment variables
+
+Create:
+server/.env
+
+Add:
+
+OPENAI_API_KEY=your_api_key_here
+PORT=3001
+
+⚠️ Never commit your .env file.
+
+4️⃣ Run backend
+npm run server
+5️⃣ Run frontend
+cd client
+npm run dev
+
+Open:
+http://localhost:5173
+
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
+
+🧪 What This Project Demonstrates
+
+This project focuses on frontend architecture and execution modeling rather than UI complexity.
+It demonstrates:
+
+Clean state machine modeling
+Streaming UI synchronization
+Abortable async flows
+Typed discriminated unions
+Execution/event separation
+Scalable agent-oriented design
+
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
+
+🚧 Possible Future Enhancements
+
+Multi-step structured planning from LLM
+Tool-call visualization
+Phase duration tracking
+Collapsible execution phases
+IDE-style interface
+
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
+
+🔐 Security Notes
+
+.env is excluded via .gitignore
+.env.example provides required environment variables
+API keys should never be committed
+Revoke keys immediately if exposed
+
+-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
+
+🎯 Why This Exists
+
+This project was built to explore:
+
+Human ↔ AI interaction patterns
+Structured agent lifecycle modeling
+Streaming UX patterns
+Cancellation-safe UI architecture
+It intentionally avoids overengineering and focuses on clean, extensible foundations.
