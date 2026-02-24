@@ -1,4 +1,4 @@
-🚀 AI Task Copilot
+🚀 **AI Task Copilot**
 
 A lightweight autonomous AI task execution interface built with React + TypeScript and a streaming Node backend.
 
@@ -6,26 +6,36 @@ This project demonstrates structured agent execution modeling, real-time streami
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-✨ Features
+✨ **Features**
+
 🔄 Real-time streaming responses
+
 🛑 True cancellation using AbortController
+
 🧠 Structured agent execution timeline (phases + events)
+
 🧵 Typed reducer-based state machine
+
 📝 Markdown rendering with syntax highlighting
+
 📋 Copy-to-clipboard for code blocks and full responses
+
 ⌨️ Keyboard shortcuts:
 Cmd/Ctrl + Enter → Run
 Esc → Cancel
 Cmd/Ctrl + K → Focus input
 
 📦 Clean separation between:
+
 User-visible result
+
 Agent execution events
+
 Lifecycle state
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-🏗 Architecture Overview
+🏗 **Architecture Overview**
 State Management
 
 The app uses a reducer-based state machine:
@@ -84,31 +94,40 @@ ai-task-copilot/
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-🛠 Tech Stack
-Frontend
+**🛠 Tech Stack**
+
+**Frontend:**
+
 React
+
 TypeScript
+
 React Markdown
+
 Highlight.js
 
-Backend
+**Backend:**
+
 Node.js
+
 Express
+
 OpenAI SDK
+
 Streaming via Fetch API
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-⚙️ Setup Instructions
+⚙️ **Setup Instructions**
 
 1️⃣ Clone the repository
 git clone https://github.com/your-username/ai-task-copilot.git
 cd ai-task-copilot
+
 2️⃣ Install dependencies
 
 npm install
 
-npm install
 3️⃣ Configure environment variables
 
 Create:
@@ -122,9 +141,11 @@ PORT=3001
 ⚠️ Never commit your .env file.
 
 4️⃣ Run backend
+
 npm run server
+
 5️⃣ Run frontend
-cd client
+
 npm run dev
 
 Open:
@@ -132,45 +153,61 @@ http://localhost:5173
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-🧪 What This Project Demonstrates
+🧪** What This Project Demonstrates**
 
 This project focuses on frontend architecture and execution modeling rather than UI complexity.
 It demonstrates:
 
 Clean state machine modeling
+
 Streaming UI synchronization
+
 Abortable async flows
+
 Typed discriminated unions
+
 Execution/event separation
+
 Scalable agent-oriented design
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-🚧 Possible Future Enhancements
+🚧 **Possible Future Enhancements**
 
 Multi-step structured planning from LLM
+
 Tool-call visualization
+
 Phase duration tracking
+
 Collapsible execution phases
+
 IDE-style interface
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-🔐 Security Notes
+🔐 **Security Notes**
 
 .env is excluded via .gitignore
+
 .env.example provides required environment variables
+
 API keys should never be committed
+
 Revoke keys immediately if exposed
 
 -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x
 
-🎯 Why This Exists
+🎯 **Why This Exists**
 
 This project was built to explore:
 
 Human ↔ AI interaction patterns
+
 Structured agent lifecycle modeling
+
 Streaming UX patterns
+
 Cancellation-safe UI architecture
+
 It intentionally avoids overengineering and focuses on clean, extensible foundations.
